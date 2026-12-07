@@ -1,6 +1,31 @@
 
 
-fetch('http://api.weatherapi.com/v1/current.json?key=d7fec5c15aec4f028d560937260412&q=Negombo').then(response => response.json()).then(data => {
 
+
+
+fetch(`${baseURL}/current.json?key=${ApiKey}&q=Jaffna`).
+then(response => response.json()).
+then(data => {
+
+    console.log(data);
+
+    document.getElementById('weather-info').innerHTML=`
+    
+    <div>
+          <center><h1>Weather Information</h1> </center>
+     <h2>Location : ${data.location.name},${data.location.region},${data.location.country}</h2>
+     <h2>Temperature :${data.current.temp_c}°C</h2>
+     <img src="${data.current.condition.icon}" alt="Weather Icon">
+     <h2>Current Condition:${data.current.condition.text}</h2>
+
+
+
+
+
+       </div>
+    
+
+
+    `
 
 });
