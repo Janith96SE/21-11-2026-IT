@@ -2,6 +2,7 @@
 
 
 
+
 function btnSearchOnAction(){
 
     const cityName = document.getElementById("EnterCity").value;
@@ -22,13 +23,8 @@ then(data => {
      <h2>Current Condition:${data.current.condition.text}</h2>
 
 
-
-
-
        </div>
     
-
-
     `
 
  resetOnAction()
