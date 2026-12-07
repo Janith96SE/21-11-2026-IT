@@ -2,8 +2,11 @@
 
 
 
+function btnSearchOnAction(){
 
-fetch(`${baseURL}/current.json?key=${ApiKey}&q=Jaffna`).
+    const cityName = document.getElementById("EnterCity").value;
+
+fetch(`${baseURL}/current.json?key=${ApiKey}&q=${cityName}`).
 then(response => response.json()).
 then(data => {
 
@@ -28,4 +31,13 @@ then(data => {
 
     `
 
+ resetOnAction()
+
 });
+}
+
+function resetOnAction(){
+
+    document.getElementById("EnterCity").value="";
+
+}
